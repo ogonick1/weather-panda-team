@@ -9,7 +9,7 @@ import { useAppStore } from './stores/app'
 const appStore = useAppStore()
 const route = useRoute()
 const { t, locale } = useI18n()
-const logoWhite = '/logo-white.png'
+const logoWhite = `${import.meta.env.BASE_URL}logo-white.png`
 
 watch(
   () => appStore.lang,
@@ -86,12 +86,12 @@ const themeTitle = computed(() =>
         </div>
 
         <nav class="nav">
-          <RouterLink class="nav-link" :class="{ active: route.path === '/' }" to="/">
+          <RouterLink class="nav-link" :class="{ active: route.name === 'weather' }" to="/">
             {{ t('nav.weather') }}
           </RouterLink>
           <RouterLink
             class="nav-link"
-            :class="{ active: route.path === '/favorites' }"
+            :class="{ active: route.name === 'favorites' }"
             to="/favorites"
           >
             {{ t('nav.favorites') }}
