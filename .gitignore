@@ -12,7 +12,6 @@ dist
 dist-ssr
 *.local
 .env
-README.md
 
 .vscode/*
 !.vscode/extensions.json
