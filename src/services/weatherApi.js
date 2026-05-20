@@ -32,12 +32,14 @@ export async function searchCities(query) {
     throw new Error('Missing API key')
   }
 
-  return request(
+  const list = await request(
     makeUrl('/geo/1.0/direct', {
       q: query,
       limit: 5,
     }),
   )
+
+  return list.filter((item) => item.country !== 'RU')
 }
 
 export async function getCurrentWeather(lat, lon) {
